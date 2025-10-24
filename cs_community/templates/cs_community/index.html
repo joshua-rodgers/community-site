@@ -1,0 +1,21 @@
+{% extends "cs_community/base.html" %}
+
+{% block title %}Home - Arkansas K-12 CS Community{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-video">
+        {% if background_video %}
+        <video autoplay loop muted playsinline>
+            <source src="{{ url_for('cs_community.static', filename=background_video) }}" type="video/mp4">
+        </video>
+        {% endif %}
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+        <h1 class="hero-quote">[A computer] is the most remarkable tool we've ever come up with... it's the equivalent of a bicycle for our minds.</h1>
+        <p class="hero-attribution">- Steve Jobs</p>
+        <a href="{{ url_for('cs_community.projects') }}" class="hero-button">Our Work</a>
+    </div>
+</div>
+{% endblock %}

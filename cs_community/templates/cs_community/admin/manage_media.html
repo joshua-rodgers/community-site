@@ -1,0 +1,73 @@
+{% extends "cs_community/base.html" %}
+
+{% block title %}Media Library - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>Media Library</h1>
+        <button onclick="document.getElementById('uploadModal').style.display='block'" class="btn btn-primary">Upload Media</button>
+    </div>
+
+    <div class="media-library-grid large">
+        {% if media %}
+            {% for item in media %}
+            <div class="media-library-item">
+                <div class="media-preview">
+                    {% if item.media_type == 'video' %}
+                    <video controls>
+                        <source src="{{ url_for('cs_community.static', filename=item.file_path) }}" type="video/mp4">
+                    </video>
+                    {% else %}
+                    <img src="{{ url_for('cs_community.static', filename=item.file_path) }}" alt="{{ item.filename }}">
+                    {% endif %}
+                </div>
+                <div class="media-info">
+                    <p class="media-filename">{{ item.filename }}</p>
+                    <p class="media-date">{{ item.uploaded_at }}</p>
+                    <form method="POST" action="{{ url_for('cs_community.admin_delete_media', media_id=item.id) }}" onsubmit="return confirm('Delete this media?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="empty-state">
+            <p>Your media library is empty. Upload some files!</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="back-link">
+        <a href="{{ url_for('cs_community.admin_dashboard') }}">&larr; Back to Dashboard</a>
+    </div>
+</div>
+
+<!-- Upload Modal -->
+<div id="uploadModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('uploadModal').style.display='none'">&times;</span>
+        <h2>Upload Media</h2>
+        <form method="POST" action="{{ url_for('cs_community.admin_upload_media') }}" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="files">Select Files (Images/Videos)</label>
+                <input type="file" id="files" name="files" multiple accept="image/*,video/*" required>
+                <small>You can select multiple files</small>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Upload</button>
+                <button type="button" class="btn" onclick="document.getElementById('uploadModal').style.display='none'">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Close modal when clicking outside
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+    }
+}
+</script>
+{% endblock %}

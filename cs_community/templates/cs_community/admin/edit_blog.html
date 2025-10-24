@@ -1,0 +1,68 @@
+{% extends "cs_community/base.html" %}
+
+{% block title %}{% if post %}Edit{% else %}New{% endif %} Blog Post - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>{% if post %}Edit{% else %}New{% endif %} Blog Post</h1>
+    </div>
+
+    <div class="admin-form">
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="title">Title *</label>
+                <input type="text" id="title" name="title" value="{{ post.title if post else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="short_description">Short Description *</label>
+                <textarea id="short_description" name="short_description" rows="3" required>{{ post.short_description if post else '' }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="full_content">Full Content *</label>
+                <textarea id="full_content" name="full_content" rows="15" required>{{ post.full_content if post else '' }}</textarea>
+            </div>
+
+            {% if post and post.image_path %}
+            <div class="form-group">
+                <label>Current Image</label>
+                <div>
+                    <img src="{{ url_for('cs_community.static', filename=post.image_path) }}" alt="{{ post.title }}" style="max-width: 300px;">
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="image">{% if post and post.image_path %}Replace{% else %}Upload{% endif %} Image</label>
+                <input type="file" id="image" name="image" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label>Or Select from Media Library</label>
+                {% if media_library %}
+                <div class="media-library-grid">
+                    {% for item in media_library %}
+                    <div class="media-library-item">
+                        <input type="radio" name="media_library_image" value="{{ item.id }}" id="media_{{ item.id }}">
+                        <label for="media_{{ item.id }}">
+                            <img src="{{ url_for('cs_community.static', filename=item.file_path) }}" alt="{{ item.filename }}" style="max-width: 150px;">
+                            <span>{{ item.filename }}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p>No images in your library. Upload some files to your media library first!</p>
+                {% endif %}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{% if post %}Update{% else %}Create{% endif %} Post</button>
+                <a href="{{ url_for('cs_community.admin_blog') }}" class="btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

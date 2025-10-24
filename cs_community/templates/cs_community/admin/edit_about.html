@@ -1,0 +1,57 @@
+{% extends "cs_community/base.html" %}
+
+{% block title %}Edit About Page - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>Edit About Page</h1>
+    </div>
+
+    <div class="admin-form">
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="content">About Content *</label>
+                <textarea id="content" name="content" rows="15" required>{{ about.content if about else '' }}</textarea>
+            </div>
+
+            {% if media %}
+            <div class="form-group">
+                <label>Current Media</label>
+                <div class="media-grid">
+                    {% for item in media %}
+                    <div class="media-item">
+                        {% if item.media_type == 'video' %}
+                        <video controls style="max-width: 200px;">
+                            <source src="{{ url_for('cs_community.static', filename=item.media_path) }}" type="video/mp4">
+                        </video>
+                        {% else %}
+                        <img src="{{ url_for('cs_community.static', filename=item.media_path) }}" alt="About media" style="max-width: 200px;">
+                        {% endif %}
+                        <form method="POST" action="{{ url_for('cs_community.admin_delete_about_media', media_id=item.id) }}" onsubmit="return confirm('Delete this media?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="media_files">Upload New Media (Images/Videos)</label>
+                <input type="file" id="media_files" name="media_files" multiple accept="image/*,video/*">
+                <small>You can upload multiple images and videos for the carousel</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Update About Page</button>
+                <a href="{{ url_for('cs_community.admin_dashboard') }}" class="btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="back-link">
+        <a href="{{ url_for('cs_community.admin_dashboard') }}">&larr; Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

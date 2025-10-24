@@ -1,0 +1,41 @@
+{% extends "cs_community/base.html" %}
+
+{% block title %}Edit Background Video - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>Edit Landing Page Background Video</h1>
+    </div>
+
+    <div class="admin-form">
+        {% if bg_video %}
+        <div class="form-group">
+            <label>Current Background Video</label>
+            <div>
+                <video controls style="max-width: 600px; width: 100%;">
+                    <source src="{{ url_for('cs_community.static', filename=bg_video.video_path) }}" type="video/mp4">
+                </video>
+            </div>
+        </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="video">{% if bg_video %}Replace{% else %}Upload{% endif %} Background Video</label>
+                <input type="file" id="video" name="video" accept="video/*" required>
+                <small>Upload an MP4 video that will loop in the background of the landing page</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{% if bg_video %}Update{% else %}Upload{% endif %} Video</button>
+                <a href="{{ url_for('cs_community.admin_dashboard') }}" class="btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="back-link">
+        <a href="{{ url_for('cs_community.admin_dashboard') }}">&larr; Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "cs_community/base.html" %}
+
+{% block title %}Blog - Arkansas K-12 CS Community{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Blog</h1>
+        <p>Latest news and updates from our community</p>
+    </div>
+
+    <div class="blog-list">
+        {% if posts %}
+            {% for post in posts %}
+            <div class="blog-card">
+                <a href="{{ url_for('cs_community.blog_post', post_id=post.id) }}" class="blog-link">
+                    {% if post.image_path %}
+                    <div class="blog-image">
+                        <img src="{{ url_for('cs_community.static', filename=post.image_path) }}" alt="{{ post.title }}">
+                    </div>
+                    {% endif %}
+                    <div class="blog-content">
+                        <h2>{{ post.title }}</h2>
+                        <p class="blog-meta">{{ post.created_at }}</p>
+                        <p class="blog-excerpt">{{ post.short_description }}</p>
+                        <span class="read-more">Read More &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p>No blog posts yet. Check back soon!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
