@@ -1,0 +1,26 @@
+{% extends "cs_community/base.html" %}
+
+{% block title %}{{ post.title }} - Arkansas K-12 CS Community{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="detail-page">
+        <h1>{{ post.title }}</h1>
+        <p class="post-meta">Published on {{ post.created_at }}</p>
+
+        {% if post.image_path %}
+        <div class="post-image">
+            <img src="{{ url_for('cs_community.static', filename=post.image_path) }}" alt="{{ post.title }}">
+        </div>
+        {% endif %}
+
+        <div class="detail-content">
+            <div class="post-content">{{ post.full_content }}</div>
+        </div>
+
+        <div class="back-link">
+            <a href="{{ url_for('cs_community.blog') }}">&larr; Back to Blog</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

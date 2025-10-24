@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Arkansas K-12 CS Community{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('cs_community.static', filename='cs_community/css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('cs_community.index') }}" class="nav-brand">Arkansas K-12 CS Community</a>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="{{ url_for('cs_community.projects') }}">projects</a></li>
+                <li><a href="{{ url_for('cs_community.blog') }}">blog</a></li>
+                <li><a href="{{ url_for('cs_community.about') }}">about</a></li>
+                {% if session.user_id %}
+                <li><a href="{{ url_for('cs_community.admin_dashboard') }}">admin</a></li>
+                <li><a href="{{ url_for('cs_community.logout') }}">logout</a></li>
+                {% else %}
+                <li><a href="{{ url_for('cs_community.login') }}">login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Arkansas K-12 CS Community. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('cs_community.static', filename='cs_community/js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

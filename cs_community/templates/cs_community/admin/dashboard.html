@@ -1,0 +1,58 @@
+{% extends "cs_community/base.html" %}
+
+{% block title %}Admin Dashboard - Arkansas K-12 CS Community{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, {{ session.username }}!</p>
+    </div>
+
+    <div class="admin-grid">
+        {% if user.is_project_manager or user.is_admin %}
+        <div class="admin-card">
+            <h3>Projects</h3>
+            <p class="stat-number">{{ project_count }}</p>
+            <a href="{{ url_for('cs_community.admin_projects') }}" class="btn btn-primary">Manage Projects</a>
+        </div>
+        {% endif %}
+
+        {% if user.is_blogger or user.is_admin %}
+        <div class="admin-card">
+            <h3>Blog Posts</h3>
+            <p class="stat-number">{{ blog_count }}</p>
+            <a href="{{ url_for('cs_community.admin_blog') }}" class="btn btn-primary">Manage Blog</a>
+        </div>
+        {% endif %}
+
+        {% if user.is_admin %}
+        <div class="admin-card">
+            <h3>Users</h3>
+            <p class="stat-number">{{ user_count }}</p>
+            <a href="{{ url_for('cs_community.admin_users') }}" class="btn btn-primary">Manage Users</a>
+        </div>
+        {% endif %}
+
+        <div class="admin-card">
+            <h3>Media Library</h3>
+            <p class="stat-number">Your Uploads</p>
+            <a href="{{ url_for('cs_community.admin_media') }}" class="btn btn-primary">Manage Media</a>
+        </div>
+
+        {% if user.is_admin %}
+        <div class="admin-card">
+            <h3>About Page</h3>
+            <p class="stat-number">Content</p>
+            <a href="{{ url_for('cs_community.admin_about') }}" class="btn btn-primary">Edit About</a>
+        </div>
+
+        <div class="admin-card">
+            <h3>Background Video</h3>
+            <p class="stat-number">Landing Page</p>
+            <a href="{{ url_for('cs_community.admin_background') }}" class="btn btn-primary">Edit Background</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

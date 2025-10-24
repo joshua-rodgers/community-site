@@ -1,0 +1,56 @@
+{% extends "cs_community/base.html" %}
+
+{% block title %}Manage Blog - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>Manage Blog Posts</h1>
+        <a href="{{ url_for('cs_community.admin_new_blog') }}" class="btn btn-primary">New Post</a>
+    </div>
+
+    <div class="admin-table">
+        {% if posts %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Title</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for post in posts %}
+                <tr>
+                    <td>
+                        {% if post.image_path %}
+                        <img src="{{ url_for('cs_community.static', filename=post.image_path) }}" alt="{{ post.title }}" class="table-thumbnail">
+                        {% else %}
+                        <div class="table-placeholder">No image</div>
+                        {% endif %}
+                    </td>
+                    <td>{{ post.title }}</td>
+                    <td>{{ post.created_at }}</td>
+                    <td>
+                        <a href="{{ url_for('cs_community.admin_edit_blog', post_id=post.id) }}" class="btn btn-sm">Edit</a>
+                        <form method="POST" action="{{ url_for('cs_community.admin_delete_blog', post_id=post.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <p>No blog posts yet. Create your first one!</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="back-link">
+        <a href="{{ url_for('cs_community.admin_dashboard') }}">&larr; Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

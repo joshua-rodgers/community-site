@@ -1,0 +1,76 @@
+{% extends "cs_community/base.html" %}
+
+{% block title %}About - Arkansas K-12 CS Community{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="detail-page">
+        <h1>About Us</h1>
+
+        {% if media %}
+        <div class="carousel">
+            <div class="carousel-container">
+                {% for item in media %}
+                <div class="carousel-item {% if loop.first %}active{% endif %}">
+                    {% if item.media_type == 'video' %}
+                    <video controls>
+                        <source src="{{ url_for('cs_community.static', filename=item.media_path) }}" type="video/mp4">
+                    </video>
+                    {% else %}
+                    <img src="{{ url_for('cs_community.static', filename=item.media_path) }}" alt="About us">
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% if media|length > 1 %}
+            <button class="carousel-btn prev" onclick="moveCarousel(-1)">&#10094;</button>
+            <button class="carousel-btn next" onclick="moveCarousel(1)">&#10095;</button>
+            <div class="carousel-dots">
+                {% for item in media %}
+                <span class="dot {% if loop.first %}active{% endif %}" onclick="currentSlide({{ loop.index0 }})"></span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="detail-content">
+            {% if about %}
+            <p class="detail-description">{{ about.content }}</p>
+            {% else %}
+            <p>Welcome to our community!</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+let currentSlideIndex = 0;
+
+function moveCarousel(direction) {
+    const items = document.querySelectorAll('.carousel-item');
+    const dots = document.querySelectorAll('.dot');
+
+    items[currentSlideIndex].classList.remove('active');
+    dots[currentSlideIndex].classList.remove('active');
+
+    currentSlideIndex = (currentSlideIndex + direction + items.length) % items.length;
+
+    items[currentSlideIndex].classList.add('active');
+    dots[currentSlideIndex].classList.add('active');
+}
+
+function currentSlide(index) {
+    const items = document.querySelectorAll('.carousel-item');
+    const dots = document.querySelectorAll('.dot');
+
+    items[currentSlideIndex].classList.remove('active');
+    dots[currentSlideIndex].classList.remove('active');
+
+    currentSlideIndex = index;
+
+    items[currentSlideIndex].classList.add('active');
+    dots[currentSlideIndex].classList.add('active');
+}
+</script>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "cs_community/base.html" %}
+
+{% block title %}Projects - Arkansas K-12 CS Community{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Our Projects</h1>
+        <p>Explore the amazing work from our community</p>
+    </div>
+
+    <div class="projects-grid">
+        {% if projects %}
+            {% for project in projects %}
+            <div class="project-card">
+                <a href="{{ url_for('cs_community.project_detail', project_id=project.id) }}" class="card-link">
+                    <div class="card-image">
+                        {% if project.thumbnail %}
+                            {% if project.thumbnail.endswith(('.mp4', '.webm', '.mov', '.avi')) %}
+                            <video muted>
+                                <source src="{{ url_for('cs_community.static', filename=project.thumbnail) }}" type="video/mp4">
+                            </video>
+                            {% else %}
+                            <img src="{{ url_for('cs_community.static', filename=project.thumbnail) }}" alt="{{ project.title }}">
+                            {% endif %}
+                        {% else %}
+                        <div class="placeholder-image">
+                            <span>No Image</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-content">
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.short_description }}</p>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p>No projects yet. Check back soon!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
